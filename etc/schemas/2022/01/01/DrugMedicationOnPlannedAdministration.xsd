@@ -1,59 +1,60 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schema xmlns="http://www.w3.org/2001/XMLSchema"
-		xmlns:mc160="http://fmk-teknik.dk/160"
-		targetNamespace="http://fmk-teknik.dk/160"
-		elementFormDefault="qualified" 
-		attributeFormDefault="unqualified">
+        xmlns:mc160="http://fmk-teknik.dk/160"
+        targetNamespace="http://fmk-teknik.dk/160"
+        elementFormDefault="qualified"
+        attributeFormDefault="unqualified">
 
-	<include schemaLocation="DrugMedicationIdentifier.xsd"/>
-	<include schemaLocation="DrugMedicationVersion.xsd"/>
-	<include schemaLocation="Created.xsd"/>
-	<include schemaLocation="Modified.xsd"/>
-	<include schemaLocation="DrugMedicationType.xsd"/>
-	<include schemaLocation="FollowUpDates.xsd"/>
-	<include schemaLocation="Paused.xsd"/>
-	<include schemaLocation="NegativeConsent.xsd"/>
-	<include schemaLocation="ActivePeriod.xsd"/>
-	<include schemaLocation="Indication.xsd"/>
-	<include schemaLocation="RouteOfAdministration.xsd"/>
-	<include schemaLocation="Drug.xsd"/>
-	<include schemaLocation="DosageForResponse.xsd"/>
-    <include schemaLocation="EpisodicTreatmentStartDate.xsd"/>
-	<include schemaLocation="SubstitutionAllowed.xsd"/>
-    <include schemaLocation="HandoverMethod.xsd"/>
-	<include schemaLocation="Warrant.xsd"/>
-    <include schemaLocation="DrugMedicationRelation.xsd"/>
-    <include schemaLocation="RequireSecondaryHandover.xsd"/>
+  <include schemaLocation="DrugMedicationIdentifier.xsd"/>
+  <include schemaLocation="DrugMedicationVersion.xsd"/>
+  <include schemaLocation="Created.xsd"/>
+  <include schemaLocation="Modified.xsd"/>
+  <include schemaLocation="DrugMedicationType.xsd"/>
+  <include schemaLocation="FollowUpDates.xsd"/>
+  <include schemaLocation="Paused.xsd"/>
+  <include schemaLocation="NegativeConsent.xsd"/>
+  <include schemaLocation="ActivePeriod.xsd"/>
+  <include schemaLocation="Indication.xsd"/>
+  <include schemaLocation="RouteOfAdministration.xsd"/>
+  <include schemaLocation="Drug.xsd"/>
+  <include schemaLocation="DosageForResponse.xsd"/>
+  <include schemaLocation="EpisodicTreatmentStartDate.xsd"/>
+  <include schemaLocation="SubstitutionAllowed.xsd"/>
+  <include schemaLocation="HandoverMethod.xsd"/>
+  <include schemaLocation="Warrant.xsd"/>
+  <include schemaLocation="WarrantList.xsd"/>
+  <include schemaLocation="DrugMedicationRelation.xsd"/>
+  <include schemaLocation="RequireSecondaryHandover.xsd"/>
 
-	<complexType name="DrugMedicationOnPlannedAdministrationType">
-		<annotation>
-			<documentation xml:lang="en-GB">An overview of the drug medication linked to a planned administration</documentation>
-			<documentation xml:lang="da-DK">En oversigt over lægemiddelordination tilknyttet en planlagt administration</documentation>
-		</annotation>
-		<sequence>
-			<element name="Identifier" type="mc160:DrugMedicationIdentifierType"/>
-			<element name="Version" type="mc160:DrugMedicationVersionType"/>
-			<element name="PreviousVersion" type="mc160:DrugMedicationVersionType" minOccurs="0" maxOccurs="unbounded"/>
-			<element name="NextVersion" type="mc160:DrugMedicationVersionType" minOccurs="0" maxOccurs="unbounded"/>
-			<element name="Created" type="mc160:CreatedType"/>
-			<element name="ReportedBy" type="mc160:ModificatorType" minOccurs="0"/>
-			<element name="Modified" type="mc160:ModifiedType" minOccurs="0"/>
-			<element name="Type" type="mc160:DrugMedicationTypeType" />
-			<element name="FollowUpDates" type="mc160:FollowUpDatesType" minOccurs="0"/>
-			<element name="Paused" type="mc160:PausedType" minOccurs="0"/>
-			<element name="NegativeConsent" type="mc160:NegativeConsentType" minOccurs="0"/>
-			<element name="ActivePeriod" type="mc160:ActivePeriodForResponseType"/>
-			<element name="Indication" type="mc160:IndicationType"/>
-			<element name="RouteOfAdministration" type="mc160:RouteOfAdministrationType"/>
-			<element name="Drug" type="mc160:DrugType"/>
-			<element name="Dosage" type="mc160:DosageForResponseType"/>
-			<element name="ActiveSince" type="mc160:EpisodicTreatmentStartDateType" minOccurs="0"/>
-			<element name="SubstitutionAllowed" type="mc160:SubstitutionAllowedType" minOccurs="0"/>
-            <element name="HandoverPreference" type="mc160:HandoverMethodType"/>
-			<element name="Warrant" type="mc160:WarrantType" minOccurs="0" maxOccurs="unbounded"/>
-			<element name="ReimbursementApprovedCode" type="mc160:ReimbursementCodeType" minOccurs="0"/>
-            <element name="DrugMedicationRelations" type="mc160:DrugMedicationRelationType" minOccurs="0" maxOccurs="unbounded"/>
-            <element name="RequireSecondaryHandover" type="mc160:RequireSecondaryHandoverType" minOccurs="0" />
-		</sequence>
-	</complexType>
+  <complexType name="DrugMedicationOnPlannedAdministrationType">
+    <annotation>
+      <documentation xml:lang="en-GB">An overview of the drug medication linked to a planned administration</documentation>
+      <documentation xml:lang="da-DK">En oversigt over lægemiddelordination tilknyttet en planlagt administration</documentation>
+    </annotation>
+    <sequence>
+      <element name="Identifier" type="mc160:DrugMedicationIdentifierType"/>
+      <element name="Version" type="mc160:DrugMedicationVersionType"/>
+      <element name="PreviousVersion" type="mc160:DrugMedicationVersionType" minOccurs="0" maxOccurs="unbounded"/>
+      <element name="NextVersion" type="mc160:DrugMedicationVersionType" minOccurs="0" maxOccurs="unbounded"/>
+      <element name="Created" type="mc160:CreatedType"/>
+      <element name="ReportedBy" type="mc160:ModificatorType" minOccurs="0"/>
+      <element name="Modified" type="mc160:ModifiedType" minOccurs="0"/>
+      <element name="Type" type="mc160:DrugMedicationTypeType"/>
+      <element name="FollowUpDates" type="mc160:FollowUpDatesType" minOccurs="0"/>
+      <element name="Paused" type="mc160:PausedType" minOccurs="0"/>
+      <element name="NegativeConsent" type="mc160:NegativeConsentType" minOccurs="0"/>
+      <element name="ActivePeriod" type="mc160:ActivePeriodForResponseType"/>
+      <element name="Indication" type="mc160:IndicationType"/>
+      <element name="RouteOfAdministration" type="mc160:RouteOfAdministrationType"/>
+      <element name="Drug" type="mc160:DrugType"/>
+      <element name="Dosage" type="mc160:DosageForResponseType"/>
+      <element name="ActiveSince" type="mc160:EpisodicTreatmentStartDateType" minOccurs="0"/>
+      <element name="SubstitutionAllowed" type="mc160:SubstitutionAllowedType" minOccurs="0"/>
+      <element name="HandoverPreference" type="mc160:HandoverMethodType"/>
+      <element name="Warrants" type="mc160:WarrantListType" minOccurs="0"/>
+      <element name="ReimbursementApprovedCode" type="mc160:ReimbursementCodeType" minOccurs="0"/>
+      <element name="DrugMedicationRelations" type="mc160:DrugMedicationRelationType" minOccurs="0" maxOccurs="unbounded"/>
+      <element name="RequireSecondaryHandover" type="mc160:RequireSecondaryHandoverType" minOccurs="0"/>
+    </sequence>
+  </complexType>
 </schema>
