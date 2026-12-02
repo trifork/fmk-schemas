@@ -4,33 +4,34 @@
 		targetNamespace="http://fmk-teknik.dk/160"
 		elementFormDefault="qualified" attributeFormDefault="unqualified">
 
-	<complexType name="ListMetadataType">
+	<complexType name="ListInfoType">
 		<annotation>
 			<documentation xml:lang="en-GB">Metadata for a nested list whose size FMK may automatically limit. Tells whether all elements are included in the list and how many elements exist in total. A limited list is not the first page of a paginated result; use a service supporting pagination to retrieve the full list</documentation>
 			<documentation xml:lang="da-DK">Metadata for en indlejret liste, hvis størrelse FMK automatisk kan begrænse. Angiver om alle elementer er med i listen, og hvor mange elementer der findes i alt. En begrænset liste er ikke første side af et pagineret resultat; brug en service der understøtter paginering til at hente den fulde liste</documentation>
 		</annotation>
 		<sequence>
 			<choice>
-				<element name="Complete" type="mc160:ListCompleteType">
-					<annotation>
-						<documentation xml:lang="en-GB">All elements are included in the list</documentation>
-						<documentation xml:lang="da-DK">Alle elementer er med i listen</documentation>
-					</annotation>
-				</element>
-				<element name="Incomplete" type="mc160:ListIncompleteType">
-					<annotation>
-						<documentation xml:lang="en-GB">The list has been limited and does not contain all elements</documentation>
-						<documentation xml:lang="da-DK">Listen er begrænset og indeholder ikke alle elementer</documentation>
-					</annotation>
-				</element>
+				<element name="Complete" type="mc160:ListCompleteType"/>
+				<element name="Incomplete" type="mc160:ListIncompleteType"/>
 			</choice>
 			<element name="TotalCount" type="mc160:ListTotalCountType"/>
 		</sequence>
 	</complexType>
 
-	<complexType name="ListCompleteType"/>
+	<complexType name="ListCompleteType">
+		<annotation>
+			<documentation xml:lang="en-GB">All elements are included in the list</documentation>
+			<documentation xml:lang="da-DK">Alle elementer er med i listen</documentation>
+		</annotation>
+	</complexType>
 
-	<complexType name="ListIncompleteType"/>
+	<complexType name="ListIncompleteType">
+		<annotation>
+			<documentation xml:lang="en-GB">The list has been limited and does not contain all elements</documentation>
+			<documentation xml:lang="da-DK">Listen er begrænset og indeholder ikke alle elementer</documentation>
+		</annotation>
+	</complexType>
+
 
 	<simpleType name="ListTotalCountType">
 		<annotation>

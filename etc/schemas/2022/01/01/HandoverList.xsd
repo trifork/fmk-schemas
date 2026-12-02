@@ -5,7 +5,7 @@
 		elementFormDefault="qualified" attributeFormDefault="unqualified">
 
 	<include schemaLocation="Handover.xsd"/>
-	<include schemaLocation="ListMetadata.xsd"/>
+	<include schemaLocation="ListInfo.xsd"/>
 
 	<complexType name="HandoverListType">
 		<annotation>
@@ -13,7 +13,7 @@
 			<documentation xml:lang="da-DK">Liste af udleveringer på et udleveringsgrundlag. FMK kan begrænse antallet af udleveringer; metadata angiver om listen er komplet og det samlede antal udleveringer</documentation>
 		</annotation>
 		<sequence>
-			<element name="Metadata" type="mc160:ListMetadataType"/>
+			<element name="ListInfo" type="mc160:ListInfoType"/>
 			<element name="Handover" type="mc160:HandoverType" minOccurs="0" maxOccurs="unbounded"/>
 		</sequence>
 	</complexType>

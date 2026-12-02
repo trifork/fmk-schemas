@@ -4,6 +4,7 @@
         targetNamespace="http://fmk-teknik.dk/160"
         elementFormDefault="qualified" attributeFormDefault="unqualified">
 
+  <include schemaLocation="IncludeNonRelevantWarrantsFlag.xsd"/>
   <include schemaLocation="IncludeHandovers.xsd"/>
   <include schemaLocation="MaxResults.xsd"/>
 
@@ -18,5 +19,19 @@
       <element name="IncludeHandovers" type="mc160:IncludeHandoversType" minOccurs="0"/>
       <element name="MaxResults" type="mc160:MaxResultsType" minOccurs="0"/>
     </sequence>
+  </complexType>
+
+  <complexType name="IncludeLooseWarrantsType">
+    <annotation>
+      <documentation xml:lang="en-GB">Indicates if the medicine card is to be returned with loose warrants, i.e. warrants not related to a drug medication</documentation>
+      <documentation xml:lang="da-DK">Angiver hvorvidt medicinkortet skal returneres med løse udleveringsgrundlag, dvs. udleveringsgrundlag, der ikke er knyttet til en lægemiddelordination</documentation>
+    </annotation>
+    <complexContent>
+      <extension base="mc160:IncludeWarrantsType">
+        <sequence>
+          <element name="IncludeNonRelevantWarrants" type="mc160:IncludeNonRelevantWarrantsFlagType" minOccurs="0"/>
+        </sequence>
+      </extension>
+    </complexContent>
   </complexType>
 </schema>
