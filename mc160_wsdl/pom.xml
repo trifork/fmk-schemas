@@ -16,13 +16,9 @@
 
     <!--
         The 2022_01_01 contract (DGWS). Header elements travel as free-standing SOAP
-        headers; Paging and ExtendedValidationHeader sit in the request body, and most of
-        FMKResponseHeader in the response body.
-
-        This shape replaced the wrapper-header shape, which is frozen in mc160old_wsdl and
-        published as MedicineCard_old_2022_01_01 for the duration of the migration. Both
-        artifacts publish the same WSDL filename, so a client moves between them by
-        changing one Maven coordinate.
+        headers. Paging and ExtendedValidationHeader sit in the request body inside an
+        optional FMKRequestHeader element, and the bulk of the response header values
+        in the response body inside FMKResponseHeader.
     -->
     <dependencies>
         <dependency>

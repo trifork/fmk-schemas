@@ -15,13 +15,11 @@
 	</element>
 
 	<!--
-		Free-standing SOAP header form, used from the 2022_01_01 "new" contract onwards.
+		Free-standing SOAP header form, bound by the 2022_01_01 WSDLs.
 
-		Deliberately named OnBehalfOfHeader rather than reusing the OnBehalfOf element
-		above: Inside FMKRequestHeaderType the child element is called OnBehalfOfHeader,
-		so binding the free-standing header to OnBehalfOf would rename this one element
-		on the wire while the other six moved out of the wrapper unchanged. The 2015
-		WSDLs bind their part to OnBehalfOf, so that element has to stay as it is.
+		Both elements are live and neither can be folded into the other: the 2015 WSDLs
+		bind their part to OnBehalfOf above, the 2022_01_01 WSDLs bind their header part
+		to OnBehalfOfHeader. Renaming either changes the wire format.
 	-->
 	<element name="OnBehalfOfHeader" type="mc160:OnBehalfOfType">
 		<annotation>
