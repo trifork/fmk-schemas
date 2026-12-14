@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+        xmlns:mc160="http://fmk-teknik.dk/160"
+        targetNamespace="http://fmk-teknik.dk/160"
+        elementFormDefault="qualified"
+        attributeFormDefault="unqualified">
+
+    <include schemaLocation="DispensingPeriod.xsd"/>
+    <include schemaLocation="ListInfo.xsd"/>
+
+
+    <element name="DispensingPeriodList" type="mc160:DispensingPeriodListType">
+        <annotation>
+            <documentation xml:lang="en-GB">Dispensing period for a given number of dispensings</documentation>
+            <documentation xml:lang="da-DK">Dispenseringsperiode for en given mængde dispenseringer</documentation>
+        </annotation>
+    </element>
+    <complexType name="DispensingPeriodListType">
+        <sequence>
+            <element name="ListInfo" type="mc160:ListInfoType"/>
+            <element name="DispensingPeriod" type="mc160:DispensingPeriodType" minOccurs="0" maxOccurs="unbounded"/>
+        </sequence>
+    </complexType>
+</schema>
