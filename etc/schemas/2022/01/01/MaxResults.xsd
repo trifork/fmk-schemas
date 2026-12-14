@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+		xmlns:mc160="http://fmk-teknik.dk/160"
+		targetNamespace="http://fmk-teknik.dk/160"
+		elementFormDefault="qualified" attributeFormDefault="unqualified">
+
+	<simpleType name="MaxResultsType">
+		<annotation>
+			<documentation xml:lang="en-GB">The maximum number of elements the client wants returned in a list that FMK may limit. 0 returns no elements, only metadata about the list. If absent, FMK uses a default limit. FMK never returns more elements than its own upper limit, even if a larger number is requested</documentation>
+			<documentation xml:lang="da-DK">Det maksimale antal elementer, klienten ønsker returneret i en liste, som FMK kan begrænse. 0 returnerer ingen elementer, kun metadata om listen. Hvis elementet udelades, anvender FMK en standardgrænse. FMK returnerer aldrig flere elementer end FMKs egen øvre grænse, selvom der anmodes om et højere antal</documentation>
+		</annotation>
+		<restriction base="integer">
+			<minInclusive value="0"/>
+		</restriction>
+	</simpleType>
+</schema>

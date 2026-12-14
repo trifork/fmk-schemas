@@ -14,7 +14,7 @@
     <include schemaLocation="PackingGroupName.xsd"/>
     <include schemaLocation="Organisation.xsd"/>
     <include schemaLocation="DispensingOrDeliveryNotes.xsd"/>
-    <include schemaLocation="DispensingPeriod.xsd"/>
+    <include schemaLocation="DispensingPeriodList.xsd"/>
     <include schemaLocation="AdministrationOverview.xsd"/>
     <include schemaLocation="DispensingMachineIdentification.xsd"/>
 
@@ -46,7 +46,7 @@
             <element name="DeliveryNotes" type="mc160:DispensingOrDeliveryNotesType" minOccurs="0"/>
             <element name="DispensingMachineIdentification" type="mc160:DispensingMachineIdentificationType" minOccurs="0"/>
             <choice>
-	            <element name="Period" type="mc160:DispensingPeriodType" minOccurs="0" maxOccurs="unbounded"/>
+	            <element name="PeriodList" type="mc160:DispensingPeriodListType"/>
 	            <element name="AdministrationOverview" type="mc160:PlannedAdministrationOverviewType"/>
             </choice>
         </sequence>

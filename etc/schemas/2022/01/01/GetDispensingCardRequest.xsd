@@ -14,6 +14,7 @@
 	<include schemaLocation="DispensingRequestedDate.xsd"/>
 	<include schemaLocation="SubstitutionTemplatesFlag.xsd"/>
 	<include schemaLocation="FMKRequestHeaderBody.xsd"/>
+	<include schemaLocation="MaxResults.xsd"/>
 
 	<element name="GetDispensingCardRequest" type="mc160:GetDispensingCardRequestType">
 		<annotation>
@@ -29,7 +30,10 @@
 				<element name="OrganisationIdentifier" type="mc160:OrganisationIdentifierType"/>
 			</choice>
 			<choice>
-				<element name="RequestedPeriod" type="mc160:RequestedPeriodType"/>
+				<sequence>
+					<element name="RequestedPeriod" type="mc160:RequestedPeriodType"/>
+					<element name="MaxResults" type="mc160:MaxResultsType" minOccurs="0"/>
+				</sequence>
 				<element name="AdministrationOverview" type="mc160:AdministrationOverviewFlagType"/>
 			</choice>
 			<element name="FillSubstitutionTemplates" type="mc160:SubstitutionTemplatesFlagType" minOccurs="0"/>
@@ -41,7 +45,7 @@
 			<element name="CurrentPeriod" type="mc160:CurrentDispensingPeriodFlagType"/>
 			<element name="CurrentAndPendingPeriods" type="mc160:CurrentAndPendingDispensingPeriodsFlagType"/>
 			<element name="PendingPeriods" type="mc160:PendingDispensingPeriodsFlagType"/>
-			<element name="PeriodIdentifier" type="mc160:DispensingPeriodIdentifierType"/>
+			<element name="PeriodIdentifier" type="mc160:DispensingPeriodIdentifierType" maxOccurs="unbounded"/>
 			<element name="RequestedDate" type="mc160:DispensingRequestedDateType"/>
 		</choice>
 	</complexType>
