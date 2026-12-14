@@ -10,28 +10,23 @@
 			<documentation xml:lang="da-DK">Metadata for en indlejret liste, hvis størrelse FMK automatisk kan begrænse. Angiver om alle elementer er med i listen, og hvor mange elementer der findes i alt. En begrænset liste er ikke første side af et pagineret resultat; brug en service der understøtter paginering til at hente den fulde liste</documentation>
 		</annotation>
 		<sequence>
-			<choice>
-				<element name="Complete" type="mc160:ListCompleteType"/>
-				<element name="Incomplete" type="mc160:ListIncompleteType"/>
-			</choice>
+			<element name="Limited" type="mc160:LimitedType"/>
 			<element name="TotalCount" type="mc160:ListTotalCountType"/>
 		</sequence>
 	</complexType>
 
-	<complexType name="ListCompleteType">
-		<annotation>
-			<documentation xml:lang="en-GB">All elements are included in the list</documentation>
-			<documentation xml:lang="da-DK">Alle elementer er med i listen</documentation>
-		</annotation>
+	<complexType name="ListCompletenessType">
+
+
 	</complexType>
 
-	<complexType name="ListIncompleteType">
+	<simpleType name="LimitedType">
 		<annotation>
-			<documentation xml:lang="en-GB">The list has been limited and does not contain all elements</documentation>
-			<documentation xml:lang="da-DK">Listen er begrænset og indeholder ikke alle elementer</documentation>
+			<documentation xml:lang="en-GB">Not all elements are included in the list</documentation>
+			<documentation xml:lang="da-DK">Ikke alle elementer er med i listen</documentation>
 		</annotation>
-	</complexType>
-
+		<restriction base="boolean"/>
+	</simpleType>
 
 	<simpleType name="ListTotalCountType">
 		<annotation>
